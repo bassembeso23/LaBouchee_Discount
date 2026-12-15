@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة خصومات لابوشيه</title>
+<style>
+:root{--bg:#f1f2f5;--cd:#fff;--tx:#1d1b22;--mu:#6a6672;--bd:#dcdae2;--pr:#6d1f3a;--prt:#fff;--hd:#efe9ec;
+--ok:#d6f0dc;--okt:#17622c;--soon:#ffe7a6;--soont:#7a5200;--exp:#fbd0d0;--expt:#9b1c1c;--new:#d8e5f8;--newt:#1f3f73;--none:#e7e6ea;--nonet:#4a4852}
+@media(prefers-color-scheme:dark){:root{--bg:#141318;--cd:#1e1c24;--tx:#f0eef4;--mu:#a29fab;--bd:#35323d;--pr:#d17a98;--prt:#1a0b11;--hd:#2a2530;
+--ok:#173a22;--okt:#9fdcaa;--soon:#47380a;--soont:#f3d27a;--exp:#4a1f1f;--expt:#f5a5a5;--new:#1c2f4a;--newt:#a9c8f2;--none:#2f2d35;--nonet:#bbb8c2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Segoe UI",Tahoma,Arial,sans-serif}
+header{background:var(--pr);color:var(--prt);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:21px}h2{margin:0 0 10px;font-size:16px}
+header small{opacity:.85;display:block}
+main{padding:16px 20px;max-width:1700px;margin:auto}
+button,select,input{font:inherit;color:inherit}
+button{border:1px solid var(--bd);background:var(--cd);border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--pr)}button.p{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+header button{background:transparent;color:var(--prt);border-color:#ffffff66}header button.p{background:var(--prt);color:var(--pr)}
+:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.thr{display:flex;gap:6px;align-items:center}.thr input{width:56px}
+input,select{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:5px 7px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.kp button{padding:10px;text-align:center;border:2px solid transparent;border-radius:9px}
+.kp b{display:block;font-size:26px;line-height:1.2}.kp.on,.kp button.on{border-color:var(--tx)}
+.ok{background:var(--ok);color:var(--okt)}.soon{background:var(--soon);color:var(--soont)}.exp{background:var(--exp);color:var(--expt)}.new{background:var(--new);color:var(--newt)}.none{background:var(--none);color:var(--nonet)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.al{max-height:260px;overflow:auto}
+.ai{display:grid;grid-template-columns:2fr 1fr .6fr 1fr 1.2fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;margin-bottom:4px}
+.empty{color:var(--mu);padding:8px}
+.tw{overflow:auto;max-height:72vh;border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+th,td{border-bottom:1px solid var(--bd);border-left:1px solid var(--bd);padding:3px 4px;text-align:center;background:var(--cd);white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--hd);z-index:2;padding:6px}
+thead tr+tr th{top:33px}
+.s1{position:sticky;right:0;z-index:1;width:110px;min-width:110px}.s2{position:sticky;right:110px;z-index:1;width:210px;min-width:210px}
+thead .s1,thead .s2{z-index:3}
+td input{width:100%;border-color:transparent;background:transparent;text-align:center}
+td input:hover,td input:focus{border-color:var(--bd);background:var(--cd)}
+td input[type=number]{width:62px}td input[type=date]{width:128px}td .nm{text-align:right}
+.b{min-width:116px;font-weight:600}
+.x{color:var(--expt);border:none;background:none;font-size:16px}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--cd);color:var(--tx);padding:18px;max-width:640px;width:94vw}
+dialog::backdrop{background:#0008}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.fg label{display:flex;flex-direction:column;gap:3px;color:var(--mu);font-size:12px}
+.ar{display:grid;grid-template-columns:110px 1fr 1fr 1fr;gap:6px;align-items:end;margin-bottom:6px}
+.ar b{padding-bottom:6px}.ar label{font-size:12px;color:var(--mu);display:flex;flex-direction:column}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+@media(max-width:700px){.ai{grid-template-columns:1fr 1fr}.ar{grid-template-columns:1fr 1fr}.ar b{grid-column:1/-1;padding:0}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>لوحة خصومات لابوشيه على تطبيقات التوصيل</h1><small id="today"></small><small id="sy"></small></div>
+ <div class="bar">
+  <button class="p" id="add">+ منتج جديد</button>
+  <button id="exj">حفظ نسخة (JSON)</button>
+  <button id="imj">استرجاع نسخة</button>
+  <button id="exc">تصدير Excel/CSV</button>
+  <button id="rst">إرجاع البيانات الأصلية</button>
+  <button id="lo" hidden>تسجيل خروج</button><input type="file" id="fi" accept=".json" hidden>
+ </div>
+</header>
+<main>
+ <div class="bar"><label class="thr">نبّهني قبل انتهاء الخصم بـ <input type="number" id="thr" min="1" max="90"> يوم</label>
+  <span id="hint" style="color:var(--mu)">البيانات بتتحفظ تلقائي في المتصفح — خد نسخة JSON دورياً.</span></div>
+ <div class="kp" id="kp"></div>
+ <section class="card"><h2>خصومات تحتاج تجديد (الأقرب أو الأقدم انتهاءً أولاً)</h2><div class="al" id="al"></div></section>
+ <section class="card">
+  <div class="bar" style="margin-bottom:10px">
+   <h2 style="margin:0">كل المنتجات</h2>
+   <input type="search" id="q" placeholder="ابحث بالاسم أو الكود">
+   <select id="fa"></select><select id="fs"></select>
+   <select id="so"><option value="">الترتيب الأصلي</option><option value="e">الأقرب انتهاءً أولاً</option></select>
+   <span id="cn" style="color:var(--mu)"></span>
+  </div>
+  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+ </section>
+</main>
+
+<dialog id="dg"><h2>تسجيل الدخول</h2>
+ <div class="fg"><label>الإيميل<input id="ge" type="email" autocomplete="username"></label><label>كلمة السر<input id="gp" type="password" autocomplete="current-password"></label></div>
+ <div class="ft"><span id="gm" style="color:var(--expt);margin-inline-end:auto"></span><button class="p" id="gi">دخول</button></div>
+</dialog>
+
+<dialog id="dn"><h2>إضافة منتج جديد</h2>
+ <div class="fg"><label>الكود<input id="nc"></label><label>اسم المنتج<input id="nn"></label><label>ملاحظات<input id="nt"></label></div>
+ <div id="nf"></div>
+ <div class="ft"><button id="cp">انسخ تواريخ أول تطبيق على الباقي</button><button id="nx">إلغاء</button><button class="p" id="ns">حفظ المنتج</button></div>
+</dialog>
+
+<dialog id="dr"><h2 id="rt">تجديد خصم</h2>
+ <div class="fg"><label>الخصم %<input type="number" id="rp" min="0" max="100" step="0.5"></label><label>من<input type="date" id="rs"></label><label>إلى<input type="date" id="re"></label></div>
+ <div class="bar" id="rq"></div>
+ <div class="ft"><button id="rx">إلغاء</button><button class="p" id="rv">حفظ التجديد</button></div>
+</dialog>
+
+<script>
+const APPS=[['keeta','keeta'],['hunger','Hunger Station'],['ninja','Ninja'],['chefz','TheChefz']];
+const ST={ok:'ساري',soon:'قارب على الانتهاء',exp:'منتهي',new:'لم يبدأ',none:'بدون تاريخ'};
+const KEY='labouchee_discounts_v1';
+const SEED=`03003433|صينية وردة تيودور|15,15,24,20
+03003434|صينية التميز الملكي|15,15,20,20
+03003423|صينية تالين|30
+03003424|كأس الترف الملكي|20
+03003523|صينيه النغم البيضاء|30,30,35,35
+03003524|صينيه إليت|30,30,35,35
+03003525|صينيه نوفا|30,30,35,35
+03003526|صينيه فيورا|30,30,35,35
+03003527|صينيه العز|30,30,35,35
+03003528|صينية لوڤيرا|30,30,35,35
+03003535|صينية النخبة|35
+03003532|صينية همس|35
+03003534|صينية ميرال|35
+017000052|بوكس معمول بالتمر كبير|24,25,31,34|خصم 50 ريال مرسول وجاهز
+017000021|بوكس سويت نايت|30,30,35,35
+017000102|بوكس حلا روشيه|17,20,23,27
+03003614|صينية اليفيت|20
+03003608|صينية اوريكس|20
+03003610|صينية اوفال|20
+03003596|لاسيه مكشوف|20
+03003607|النقشة البيضاء|20
+03003609|صينيه غُـصْـن|20
+28000365|كيك بلتزر حجم وسط|40
+28000366|كيك بلتزر حجم كبير|40
+28000107|كيك روزي فيلفيت حجم كبير|40
+28000106|كيك روزي فيلفيت حجم وسط|40
+28000272|كيك ديليس حجم كبير|40
+28000271|كيك ديليس حجم وسط|40
+28000275|كيك بيكان حجم كبير|40
+28000274|كيك بيكان حجم وسط|40
+28001097|كيك بلاك فورست حجم وسط|40
+28001098|كيك بلاك فورست حجم كبير|40
+28000110|كيك بوب كورن كرسبي كراميل - حجم كبير|40
+28000109|كيك بوب كورن كرسبي كراميل حجم وسط|40
+03003444|شموخ الذهبية|20
+03003443|شموخ الفضية|20
+03003439|صينية رويال جولد الفاخرة|20|جاهز ومرسول 20%
+03003661|صينية دارك الشوكولا|10
+03003662|صينية دار الفخامة|10
+03003659|صينية بريق الشوكولا|10
+03003658|باقة نوفمبر|25
+03003636|صينية نجد مكشوف|25
+03003638|صينية نجد معمول|25
+03003637|صينية نجد مالح|25
+03003628|صينية جلد مبطنة فاخرة|10`;
+const seed=()=>({thr:7,items:SEED.split('\n').map((l,i)=>{const[c,n,p,t]=l.split('|');let a=p.split(',').map(Number);if(a.length<4)a=[a[0],a[0],a[0],a[0]];
+ return{id:i+1,ord:i,code:c,name:n,note:t||'',d:Object.fromEntries(APPS.map(([k],j)=>[k,{p:a[j],s:'',e:''}]))}})});
+// ===== للمشاركة بين الفريق: الصق إعدادات Firebase هنا (شوف الشرح). لو فاضية بيشتغل محلياً على المتصفح فقط =====
+const FB={apiKey:'AIzaSyCspDC1w3HkIc9yRETraxY-pDLZ8J57WNk',authDomain:'laboucheediscount.firebaseapp.com',projectId:'laboucheediscount',appId:'1:792017292503:web:dd84d109089f27ab953492'};
+const CLOUD=!!FB.apiKey;let CL=null,pend=0;
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.items))S=seed();
+if(CLOUD)S={thr:7,items:[]};
+const save=()=>{if(CLOUD)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const er=e=>showSy('تعذر الحفظ: '+e.message);
+const dref=(c,id)=>CL.fs.doc(CL.db,c,String(id));
+const push=it=>CL&&CL.fs.setDoc(dref('products',it.id),it).catch(er);
+const drop=id=>CL&&CL.fs.deleteDoc(dref('products',id)).catch(er);
+const pushMeta=()=>CL&&CL.fs.setDoc(dref('meta','config'),{thr:S.thr,seeded:true}).catch(er);
+async function pushAll(old){if(!CL)return;const b=CL.fs.writeBatch(CL.db);old.forEach(i=>b.delete(dref('products',i)));S.items.forEach(it=>b.set(dref('products',it.id),it));b.set(dref('meta','config'),{thr:S.thr,seeded:true});await b.commit().catch(er)}
+const later=()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#tb,dialog'))pend=1;else render()};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!document.activeElement.closest('#tb,dialog')){pend=0;render()}},80));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const T=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const P=s=>new Date(s+'T00:00:00');
+const fd=s=>s?s.split('-').reverse().join('/'):'';
+const has=c=>c&&c.p!==''&&c.p!=null;
+const dl=c=>Math.round((P(c.e)-T())/864e5);
+function st(c){if(!has(c))return null;if(!c.e)return'none';const d=dl(c);if(d<0)return'exp';if(c.s&&P(c.s)>T())return'new';return d<=S.thr?'soon':'ok'}
+function lab(c){const s=st(c);if(!s)return'—';if(s=='none')return'بدون تاريخ';if(s=='new')return'لم يبدأ';const d=dl(c);return s=='exp'?'منتهي منذ '+(-d)+' يوم':d==0?'ينتهي اليوم':'باقي '+d+' يوم'}
+const F={q:'',a:'',s:'',o:''};
+
+function render(){
+ $('#today').textContent='اليوم: '+fd(iso(T()));
+ $('#thr').value=S.thr;
+ const cnt={ok:0,soon:0,exp:0,new:0,none:0},al=[];
+ S.items.forEach(it=>APPS.forEach(([k,n])=>{const c=it.d[k],s=st(c);if(!s)return;cnt[s]++;if(s=='exp'||s=='soon')al.push({it,k,n,c,s,d:dl(c)})}));
+ $('#kp').innerHTML=Object.keys(ST).map(s=>`<button class="${s} ${F.s==s?'on':''}" data-s="${s}"><b>${cnt[s]}</b>${ST[s]}</button>`).join('');
+ al.sort((a,b)=>a.d-b.d);
+ $('#al').innerHTML=al.length?al.map(x=>`<div class="ai ${x.s}"><b>${esc(x.it.name)}</b><span>${x.n}</span><span>${x.c.p}%</span><span>ينتهي ${fd(x.c.e)}</span><b>${lab(x.c)}</b><button data-r="${x.it.id}|${x.k}">تجديد</button></div>`).join(''):'<div class="empty">لا يوجد خصومات منتهية أو قاربت على الانتهاء.</div>';
+ $('#th').innerHTML=`<tr><th class="s1" rowspan="2">الكود</th><th class="s2" rowspan="2">المنتج</th>${APPS.map(a=>`<th colspan="4">${a[1]}</th>`).join('')}<th rowspan="2">ملاحظات</th><th rowspan="2"></th></tr><tr>${APPS.map(()=>'<th>الخصم %</th><th>من</th><th>إلى</th><th>المتبقي</th>').join('')}</tr>`;
+ const q=F.q.trim().toLowerCase(),ks=F.a?[F.a]:APPS.map(a=>a[0]);
+ const key=it=>Math.min(9999,...ks.map(k=>{const c=it.d[k];return has(c)&&c.e?dl(c):9999}));
+ let rows=S.items.filter(it=>(!q||(it.name+it.code).toLowerCase().includes(q))&&
+  (!F.a||has(it.d[F.a]))&&(!F.s||ks.some(k=>st(it.d[k])==F.s)));
+ if(F.o)rows=rows.slice().sort((a,b)=>key(a)-key(b));
+ $('#cn').textContent=rows.length+' منتج';
+ $('#tb').innerHTML=rows.map(it=>`<tr data-id="${it.id}"><td class="s1"><input data-f="code" value="${esc(it.code)}"></td><td class="s2"><input class="nm" data-f="name" value="${esc(it.name)}"></td>`+
+  APPS.map(([k])=>{const c=it.d[k]||{};return`<td><input type="number" min="0" max="100" step="0.5" data-k="${k}" data-f="p" value="${has(c)?c.p:''}" placeholder="—"></td><td><input type="date" data-k="${k}" data-f="s" value="${c.s||''}"></td><td><input type="date" data-k="${k}" data-f="e" value="${c.e||''}"></td><td class="b ${st(c)||''}">${lab(c)}</td>`}).join('')+
+  `<td><input data-f="note" value="${esc(it.note)}"></td><td><button class="x" data-del="${it.id}" title="حذف">✕</button></td></tr>`).join('');
+}
+function fill(sel,arr){$(sel).innerHTML=arr.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}
+fill('#fa',[['','كل التطبيقات'],...APPS]);fill('#fs',[['','كل الحالات'],...Object.entries(ST)]);
+
+$('#tb').addEventListener('change',e=>{const i=e.target,tr=i.closest('tr'),f=i.dataset.f;if(!f)return;
+ const it=S.items.find(x=>x.id==tr.dataset.id);
+ if(i.dataset.k){const c=it.d[i.dataset.k]=it.d[i.dataset.k]||{p:'',s:'',e:''};c[f]=f=='p'&&i.value!==''?+i.value:i.value}else it[f]=i.value;
+ save();push(it);render()});
+$('#tb').addEventListener('click',e=>{const id=e.target.dataset.del;if(id&&confirm('حذف المنتج نهائياً؟')){S.items=S.items.filter(x=>x.id!=id);save();drop(id);render()}});
+$('#kp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.s=F.s==b.dataset.s?'':b.dataset.s;$('#fs').value=F.s;render()});
+$('#thr').onchange=e=>{S.thr=Math.max(1,+e.target.value||7);save();pushMeta();render()};
+$('#q').oninput=e=>{F.q=e.target.value;render()};
+$('#fa').onchange=e=>{F.a=e.target.value;render()};
+$('#fs').onchange=e=>{F.s=e.target.value;render()};
+$('#so').onchange=e=>{F.o=e.target.value;render()};
+
+// تجديد
+let R=null;
+$('#al').addEventListener('click',e=>{const r=e.target.dataset.r;if(!r)return;const[id,k]=r.split('|');const it=S.items.find(x=>x.id==id),c=it.d[k];
+ R={it,k};$('#rt').textContent='تجديد: '+it.name+' — '+APPS.find(a=>a[0]==k)[1];
+ $('#rp').value=c.p;$('#rs').value=iso(T());$('#re').value='';
+ const base=c.e&&P(c.e)>T()?P(c.e):T();
+ $('#rq').innerHTML='<span>سريع:</span>'+[7,14,30,60].map(n=>`<button data-n="${n}">+${n} يوم</button>`).join('');
+ $('#rq').dataset.b=iso(base);$('#dr').showModal()});
+$('#rq').onclick=e=>{const n=e.target.dataset.n;if(!n)return;const d=P($('#rq').dataset.b);d.setDate(d.getDate()+ +n);$('#re').value=iso(d)};
+$('#rx').onclick=()=>$('#dr').close();
+$('#rv').onclick=()=>{if(!$('#re').value){alert('اختار تاريخ الانتهاء الجديد');return}
+ R.it.d[R.k]={p:$('#rp').value===''?'':+$('#rp').value,s:$('#rs').value,e:$('#re').value};save();push(R.it);$('#dr').close();render()};
+
+// منتج جديد
+$('#add').onclick=()=>{['#nc','#nn','#nt'].forEach(s=>$(s).value='');
+ $('#nf').innerHTML=APPS.map(([k,n])=>`<div class="ar" data-k="${k}"><b>${n}</b><label>الخصم %<input type="number" min="0" max="100" step="0.5"></label><label>من<input type="date"></label><label>إلى<input type="date"></label></div>`).join('');
+ $('#dn').showModal()};
+$('#nx').onclick=()=>$('#dn').close();
+$('#cp').onclick=()=>{const r=[...document.querySelectorAll('#nf .ar')],s=r[0].querySelectorAll('input');r.slice(1).forEach(x=>{const i=x.querySelectorAll('input');i[1].value=s[1].value;i[2].value=s[2].value})};
+$('#ns').onclick=()=>{const name=$('#nn').value.trim();if(!name){alert('اكتب اسم المنتج');return}
+ const d={};document.querySelectorAll('#nf .ar').forEach(r=>{const i=r.querySelectorAll('input');d[r.dataset.k]={p:i[0].value===''?'':+i[0].value,s:i[1].value,e:i[2].value}});
+ const it={id:Date.now(),ord:-Date.now(),code:$('#nc').value.trim(),name,note:$('#nt').value.trim(),d};S.items.unshift(it);save();push(it);$('#dn').close();render()};
+
+// نسخ احتياطي وتصدير
+const dlf=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()};
+$('#exj').onclick=()=>dlf('labouchee-discounts-'+iso(T())+'.json',JSON.stringify(S,null,1),'application/json');
+$('#imj').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.items))throw 0;const old=S.items.map(x=>x.id);S=j;S.thr=S.thr||7;S.items.forEach((x,i)=>{if(x.ord==null)x.ord=i});save();pushAll(old);render()}catch(x){alert('الملف غير صالح')}};r.readAsText(f);e.target.value=''};
+$('#exc').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const h=['الكود','المنتج',...APPS.flatMap(a=>[a[1]+' خصم%',a[1]+' من',a[1]+' إلى',a[1]+' المتبقي']),'ملاحظات'];
+ const rows=S.items.map(it=>[it.code,it.name,...APPS.flatMap(([k])=>{const c=it.d[k]||{};return[has(c)?c.p:'',fd(c.s),fd(c.e),has(c)?lab(c):'']}),it.note]);
+ dlf('labouchee-discounts.csv','\ufeff'+[h,...rows].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')};
+$('#rst').onclick=()=>{if(confirm('ده هيمسح كل التعديلات والتواريخ ويرجّع البيانات الأصلية. متأكد؟')){const old=S.items.map(x=>x.id);S=seed();save();pushAll(old);render()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('dialog[open]'))render()});
+render();
+function showSy(t){$('#sy').textContent=t}
+if(!CLOUD)showSy('وضع محلي: البيانات على هذا المتصفح فقط (Firebase غير مربوط)');
+else initCloud().catch(e=>showSy('تعذر الاتصال: '+e.message));
+async function initCloud(){
+ $('#hint').textContent='التعديلات بتتحفظ أونلاين وبتظهر لكل الفريق فوراً.';showSy('جاري الاتصال...');
+ const V='https://www.gstatic.com/firebasejs/10.12.2/';
+ const[A,U,fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+ const auth=U.getAuth(A.initializeApp(FB)),db=fs.getFirestore();let un=[];
+ $('#dg').addEventListener('cancel',e=>e.preventDefault());
+ const go=async()=>{$('#gm').textContent='';try{await U.signInWithEmailAndPassword(auth,$('#ge').value.trim(),$('#gp').value)}catch(e){$('#gm').textContent='الإيميل أو كلمة السر غلط'}};
+ $('#gi').onclick=go;$('#gp').onkeydown=e=>{if(e.key=='Enter')go()};
+ $('#lo').onclick=()=>U.signOut(auth);
+ U.onAuthStateChanged(auth,u=>{
+  un.forEach(f=>f());un=[];
+  if(!u){CL=null;S={thr:7,items:[]};render();$('#lo').hidden=true;showSy('سجّل الدخول للمتابعة');if(!$('#dg').open)$('#dg').showModal();return}
+  if($('#dg').open)$('#dg').close();$('#lo').hidden=false;CL={db,fs};showSy('● متصل — '+u.email);
+  un.push(fs.onSnapshot(fs.collection(db,'products'),s=>{S.items=s.docs.map(d=>d.data()).sort((a,b)=>(a.ord||0)-(b.ord||0));later()},e=>showSy('خطأ: '+e.message)));
+  un.push(fs.onSnapshot(fs.doc(db,'meta','config'),s=>{if(s.exists()){S.thr=s.data().thr||7;later()}else if(!s.metadata.fromCache){S=seed();pushAll([]);render()}},e=>showSy('خطأ: '+e.message)));
+ });
+}
+</script>
+</body>
+</html>
